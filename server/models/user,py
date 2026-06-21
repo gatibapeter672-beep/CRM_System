@@ -1,0 +1,111 @@
+# models/user.py
+
+from extensions import db, bcrypt
+from sqlalchemy_serializer import SerializerMixin
+from sqlalchemy.ext.hybrid import hybrid_property
+from datetime import datetime, timezone
+
+
+class User(db.Model, SerializerMixin):
+    __tablename__ = "users"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    first_name = db.Column(
+        db.String(100),
+        nullable=False
+    )
+
+    last_name = db.Column(
+        db.String(100),
+        nullable=False
+    )
+
+    email = db.Column(
+        db.String(255),
+        unique=True,
+        nullable=False
+    )
+
+    _password_hash = db.Column(
+        db.String(255),
+        nullable=False
+    )
+
+    role_id = db.Column(
+        db.Integer,
+        db.ForeignKey('roles.id'),
+        nullable=False
+    )
+
+    is_active = db.Column(
+        db.Boolean,
+        default=True
+    )
+
+    last_login = db.Column(db.DateTime)
+
+    created_at = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    updated_at = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc)
+    )
+
+    role = db.relationship(
+        "Role",
+        back_populates="users"
+    )
+
+    uploaded_resources = db.relationship(
+        "Resource",
+        back_populates="uploader",
+        cascade="all, delete-orphan"
+    )
+
+    downloads = db.relationship(
+        "Download",
+        back_populates="user",
+        cascade="all, delete-orphan"
+    )
+    resource_views = db.relationship(
+    "ResourceView",
+    back_populates="user",
+    cascade="all, delete-orphan"
+)
+
+    serialize_rules = (
+    '-_password_hash',
+    '-role.users',
+    '-downloads.user',
+    '-resource_views.user',
+    '-uploaded_resources.uploader'
+    )
+
+    @hybrid_property
+    def password_hash(self):
+        raise AttributeError(
+            "Password hashes are not viewable."
+        )
+
+    @password_hash.setter
+    def password_hash(self, password):
+        hashed_password = bcrypt.generate_password_hash(password)
+        self._password_hash = hashed_password.decode("utf-8")
+
+    def authenticate(self, password):
+        return bcrypt.check_password_hash(
+            self._password_hash,
+            password
+        )
+
+    @property
+    def full_name(self):
+        return f"{self.first_name} {self.last_name}"
+
+    def __repr__(self):
+        return f"<User {self.email}>"
