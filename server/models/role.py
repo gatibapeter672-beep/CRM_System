@@ -18,8 +18,7 @@ class Role(db.Model, SerializerMixin):
 
     users = db.relationship(
         "User",
-        back_populates="role",
-        cascade="all, delete"
+        back_populates="role"
     )
 
     serialize_rules = (

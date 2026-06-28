@@ -6,17 +6,26 @@ from sqlalchemy_serializer import SerializerMixin
 
 class ClassSubject(db.Model, SerializerMixin):
     __tablename__ = "class_subjects"
+    __table_args__ = (
+        db.UniqueConstraint(
+            'class_id',
+            'subject_id',
+            name='uq_class_subject'
+        ),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
 
     class_id = db.Column(
         db.Integer,
-        db.ForeignKey('classes.id')
+        db.ForeignKey('classes.id'),
+        nullable=False
     )
 
     subject_id = db.Column(
         db.Integer,
-        db.ForeignKey('subjects.id')
+        db.ForeignKey('subjects.id'),
+        nullable=False
     )
 
     school_class = db.relationship(
@@ -33,3 +42,7 @@ class ClassSubject(db.Model, SerializerMixin):
     '-school_class.class_subjects',
     '-subject.class_subjects'
     )
+
+    
+    def __repr__(self):
+        return f"<ClassSubject class_id={self.class_id} subject_id={self.subject_id}>"

@@ -24,3 +24,6 @@ class Tag(db.Model, SerializerMixin):
     serialize_rules = (
     '-resource_tags.tag',
     )
+
+    def __repr__(self):
+        return f"<Tag tag_name={self.tag_name} >"

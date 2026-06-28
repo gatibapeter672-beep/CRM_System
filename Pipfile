@@ -16,6 +16,8 @@ flask-bcrypt = "*"
 flask-cors = "*"
 psycopg2-binary = "*"
 python-dotenv = "*"
+sqlalchemy-serializer = "*"
+marshmallow-sqlalchemy = "*"
 
 [dev-packages]
 

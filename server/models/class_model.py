@@ -19,7 +19,9 @@ class SchoolClass(db.Model, SerializerMixin):
 
     resources = db.relationship(
         "Resource",
-        back_populates="school_class"
+        back_populates="school_class",
+        cascade="all, delete-orphan"
+
     )
 
     class_subjects = db.relationship(
@@ -27,3 +29,12 @@ class SchoolClass(db.Model, SerializerMixin):
         back_populates="school_class",
         cascade="all, delete-orphan"
     )
+
+
+    serialize_rules = (
+    '-resources.school_class',
+    '-class_subjects.school_class',
+    )
+
+    def __repr__(self):
+        return f"<SchoolClass {self.class_name}>"

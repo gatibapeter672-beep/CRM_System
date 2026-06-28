@@ -4,6 +4,8 @@ from extensions import db, bcrypt
 from sqlalchemy_serializer import SerializerMixin
 from sqlalchemy.ext.hybrid import hybrid_property
 from datetime import datetime, timezone
+from sqlalchemy.orm import validates
+import re
 
 
 class User(db.Model, SerializerMixin):
@@ -63,8 +65,7 @@ class User(db.Model, SerializerMixin):
 
     uploaded_resources = db.relationship(
         "Resource",
-        back_populates="uploader",
-        cascade="all, delete-orphan"
+        back_populates="uploader"
     )
 
     downloads = db.relationship(
@@ -86,26 +87,31 @@ class User(db.Model, SerializerMixin):
     '-uploaded_resources.uploader'
     )
 
+    #password handling property
+
     @hybrid_property
-    def password_hash(self):
-        raise AttributeError(
-            "Password hashes are not viewable."
-        )
+    def password(self):
+        raise AttributeError("Password is not readable")
+    
 
-    @password_hash.setter
-    def password_hash(self, password):
-        hashed_password = bcrypt.generate_password_hash(password)
-        self._password_hash = hashed_password.decode("utf-8")
 
-    def authenticate(self, password):
-        return bcrypt.check_password_hash(
-            self._password_hash,
-            password
-        )
+    @password.setter
+    def password(self, plain_password):
+        self._password_hash =bcrypt.generate_password_hash(plain_password).decode('utf-8')
 
-    @property
-    def full_name(self):
-        return f"{self.first_name} {self.last_name}"
+
+    def check_password(self, plain_password):
+        return bcrypt.check_password_hash(self._password_hash, plain_password)
+
+    @validates('email')
+    def validate_email(self,key,email):
+        email = email.lower()
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
+            raise ValueError('invalid email format')
+        return email
+    
+
+    
 
     def __repr__(self):
         return f"<User {self.email}>"

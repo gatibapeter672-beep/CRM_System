@@ -24,7 +24,8 @@ class Subject(db.Model, SerializerMixin):
 
     resources = db.relationship(
         "Resource",
-        back_populates="subject"
+        back_populates="subject",
+        cascade="all, delete-orphan"
     )
 
     class_subjects = db.relationship(
@@ -37,3 +38,6 @@ class Subject(db.Model, SerializerMixin):
     '-resources.subject',
     '-class_subjects.subject'
     )
+
+    def __repr__(self):
+        return f"<Subject {self.subject_name}>"

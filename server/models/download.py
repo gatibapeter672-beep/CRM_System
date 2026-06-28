@@ -12,12 +12,14 @@ class Download(db.Model, SerializerMixin):
 
     user_id = db.Column(
         db.Integer,
-        db.ForeignKey('users.id')
+        db.ForeignKey('users.id'),
+        nullable=False
     )
 
     resource_id = db.Column(
         db.Integer,
-        db.ForeignKey('resources.id')
+        db.ForeignKey('resources.id'),
+        nullable=False
     )
 
     downloaded_at = db.Column(
@@ -39,3 +41,7 @@ class Download(db.Model, SerializerMixin):
     '-user.downloads',
     '-resource.downloads'
     )
+
+    def __repr__(self):
+        return f"<Download user_id={self.user_id} resource_id={self.resource_id}>"
+            

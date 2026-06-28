@@ -55,17 +55,20 @@ class Resource(db.Model, SerializerMixin):
 
     subject_id = db.Column(
         db.Integer,
-        db.ForeignKey('subjects.id')
+        db.ForeignKey('subjects.id'),
+        nullable=False
     )
 
     class_id = db.Column(
         db.Integer,
-        db.ForeignKey('classes.id')
+        db.ForeignKey('classes.id'),
+        nullable=False
     )
 
     uploaded_by = db.Column(
         db.Integer,
-        db.ForeignKey('users.id')
+        db.ForeignKey('users.id'),
+        nullable=False
     )
 
     created_at = db.Column(
@@ -122,4 +125,5 @@ class Resource(db.Model, SerializerMixin):
     '-resource_views.resource'
     )
 
-    
+    def __repr__(self):
+        return f"<Resource {self.title}>"
