@@ -8,6 +8,7 @@ class SchoolClass(db.Model, SerializerMixin):
     __tablename__ = "classes"
 
     id = db.Column(db.Integer, primary_key=True)
+    
 
     class_name = db.Column(
         db.String(100),

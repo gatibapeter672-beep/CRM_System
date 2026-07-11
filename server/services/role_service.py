@@ -1,6 +1,6 @@
 # server/services/role_service.py
 from models import Role
-from flask import make_response, request
+from flask import make_response, request, jsonify
 from schemas.roleSchema import role_schema, roles_schema
 from app import db
 from marshmallow import ValidationError
@@ -17,6 +17,7 @@ def role_getall_service():
     return response
 
 
+
 def role_post(data):
         
     try :
@@ -28,6 +29,8 @@ def role_post(data):
         role_name = validated_data.role_name,
         description = validated_data.description,
     )
+
+
 
     db.session.add(new_role)
     db.session.commit()
@@ -44,7 +47,7 @@ def role_post(data):
 
 def role_getbyid_service(data):
     if not data:
-        return {"message": "Role not found"}
+        return {"message": "Role not found"},404
     
     response = make_response(
         role_schema.dump(data),
@@ -54,16 +57,18 @@ def role_getbyid_service(data):
 
 
 
-
 def role_patchbyid_service(data):
     if not data:
-        {"message":"Role not found"}, 404
+        return {"message":"Role not found"}, 404
     
-    role = request.get_json()
-    for key, value in role.items():
-        setattr(role, key,value)
+    patch_data = request.get_json()
+    for key, value in patch_data.items():
+        if hasattr(data,key):
+            setattr(data, key,value)
       
     db.session.commit()
+
+    
 
     response = make_response(
         role_schema.dump(data),

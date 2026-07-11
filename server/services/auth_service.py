@@ -1,6 +1,6 @@
 # server/services/auth_service.py
 
-from models import User,Role
+from models import User
 from app import db
 from schemas.loginSchema import login_schema
 from marshmallow import ValidationError
@@ -9,7 +9,7 @@ from schemas.registrationSchema import registration_schema
 
 from datetime import datetime, timezone, timedelta
 from flask_jwt_extended import create_access_token, create_refresh_token
-from flask import make_response
+from flask import make_response, jsonify
 
 
 def login_user_service(data):
@@ -32,11 +32,20 @@ def login_user_service(data):
     user.last_login = datetime.now(timezone.utc)
     db.session.commit()
 
-    access_token = create_access_token(identity=user.id, expires_delta=timedelta(hours=1))
-    refresh_token = create_refresh_token(identity=user.id)
-
-    return make_response({
-        "access_token": access_token,
-        "refresh_token": refresh_token,
+    access_token = create_access_token(identity=str(user.id))
+    refresh_token = create_refresh_token(identity=str(user.id))
+    
+    
+    response_payload = {
+        "message": "Login successfull",
         "user": registration_schema.dump(user)
-    }, 200)
+    }
+    resp_json = jsonify(response_payload)
+
+    response = make_response(
+        resp_json,
+        200
+    )
+
+    return response
+

@@ -1,17 +1,16 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom'; // 👈 Swapped manual onNavigate for real hooks
+import { useNavigate, Link } from 'react-router-dom'; 
 import { GraduationCap, Mail, Lock, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
 
-
 export default function LoginForm() {
-  const navigate = useNavigate(); // 👈 Handles routing cleanly
-  const { login } = useAuth(); // 🚀 2. Extract the login state method
+  const navigate = useNavigate(); 
+  const { login } = useAuth(); 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(''); // 👈 Tracks backend authentication failures
+  const [error, setError] = useState(''); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,7 +23,6 @@ export default function LoginForm() {
     };
     
     try {
-      // Hit your newly structured Vite API isolated proxy pipeline
       const response = await fetch('/api/login', {
         method: 'POST',
         headers: {
@@ -40,23 +38,13 @@ export default function LoginForm() {
         throw new Error(data.message || 'Invalid email or password combination.');
       }
 
-     // Save token securely
-     const normalizedUser ={
-        ...data.user,
-        role: data.user?.role?.role_name 
-     };
-     console.log(normalizedUser)
+      // 🚀 1. Process and save the user to the shared authentication state
+      login(data.user);
 
-     // 🚀 4. Save to global state & storage simultaneously!
-     login(normalizedUser, data.access_token);
-
-     // Save the specific tracking role string you use for your dashboard dispatcher
-     localStorage.setItem('user_role', normalizedUser.role);
-      
-
-      // Forward directly to dashboard route context
-      navigate('/dashboard');
-
+      // 🚀 2. Send the user to the base dashboard path. 
+      // The DashboardDispatcher will automatically pick up the role and sort them into the right split deck!
+      navigate('/dashboard', { replace: true });
+          
     } catch (err) {
       console.error("Authentication Error:", err.message);
       setError(err.message);
@@ -67,7 +55,7 @@ export default function LoginForm() {
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-white">
-      {/* LEFT COLUMN: Warm, Welcoming Branding Side (Hidden on Mobile) */}
+      {/* LEFT COLUMN: Branding Side */}
       <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-emerald-800 to-teal-950 p-12 flex-col justify-between text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.15),transparent_50%)]" />
         
@@ -106,7 +94,6 @@ export default function LoginForm() {
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-5">
             
-            {/* Context Alert for Validation Errors */}
             {error && (
               <div className="rounded-xl bg-red-50 border border-red-200/60 p-3 text-xs font-semibold text-red-600 animate-fade-in">
                 ⚠️ {error}

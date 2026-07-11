@@ -32,6 +32,7 @@ class ResourceTag(db.Model, SerializerMixin):
         "Resource",
         back_populates="resource_tags"
     )
+    
 
     tag = db.relationship(
         "Tag",

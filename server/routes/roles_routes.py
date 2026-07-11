@@ -42,7 +42,6 @@ class Roles(Resource):
     
 
 
-
 class Role(Resource):
     def get(self, id):
         data = Role.query.filter_by(id=id).first()
@@ -65,6 +64,12 @@ class Role(Resource):
 api.add_resource(Roles, '/roles', endpoint ='roles')
 api.add_resource(Role, '/roles/<int:id>', endpoint='role_by_id')
 
+
+
+    # "email": "admin@example.com",
+    # "password": "Admin@123",
+
+# {"message": "User registered successfully", "user": {"id": 7, "first_name": "Peter", "last_name": "Katiba", "email": "admin@example.com", "is_active": true, "last_login": null, "created_at": "2026-07-10T15:52:53.045350", "role": {"id": 1, "role_name": "admin", "description": "Full system access", "created_at": "2026-06-27T12:05:00.759119", "url": {"self": "/roles/1", "collection": "/roles"}}, "url": {"self": "/register"}}}
 
 
 # already created these

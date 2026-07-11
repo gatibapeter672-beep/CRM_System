@@ -91,17 +91,20 @@ class Resource(db.Model, SerializerMixin):
         "SchoolClass",
         back_populates="resources"
     )
+    
 
     uploader = db.relationship(
         "User",
         back_populates="uploaded_resources"
     )
+    
 
     downloads = db.relationship(
         "Download",
         back_populates="resource",
         cascade="all, delete-orphan"
     )
+    
 
     resource_tags = db.relationship(
         "ResourceTag",
