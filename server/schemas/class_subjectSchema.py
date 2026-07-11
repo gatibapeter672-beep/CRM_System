@@ -9,7 +9,7 @@ from schemas.classmodelSchema import ClassModelSchema
 
 class ClassSubjectSchema(ma.SQLAlchemySchema):
     class Meta:
-        models = ClassSubject
+        model = ClassSubject
         load_instance = True
 
     
@@ -17,7 +17,7 @@ class ClassSubjectSchema(ma.SQLAlchemySchema):
     class_id = ma.Integer(required=True,load_only=True)
     subject_id = ma.Integer(required=True, load_only=True)
     school_class = ma.Nested("ClassModelSchema", dump_only=True, only=('class_name',))
-    subject = ma.Nested("SubjectSchema", dump_only=True, only=("id", "subject_name"))
+    subject = ma.Nested("SubjectSchema", dump_only=True, only=("id", "subject_name","subject_code"))
 
     url = ma.Hyperlinks(
         {

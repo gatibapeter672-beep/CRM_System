@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { AppRoutes } from './AppRoutes'
-import AdminDashboard from './pages/admin/AdminDashboard'
-import TeacherDashboard from './pages/teacher/TeacherDashboard';
-import StudentDashboard from './pages/student/StudentDashboard';
+import ClassesManagement from './pages/admin/peter/ClassesManagement';
+import UsersManagement from './pages/admin/peter/UsersManagement';
+import LibraryManagement from './pages/admin/peter/LibraryManagement';
+
 import './index.css';
 
 function App() {
@@ -11,9 +12,7 @@ function App() {
     <>
      
       <AppRoutes/>
-      {/* <AdminDashboard/>
-      <TeacherDashboard/>
-      <StudentDashboard/> */}
+      
     </>
   )
 }

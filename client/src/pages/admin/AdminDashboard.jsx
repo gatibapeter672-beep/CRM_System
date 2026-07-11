@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import ClassesManagement from '../admin/peter/ClassesManagement';
+import UsersManagement from '../admin/peter/UsersManagement';
+import LibraryManagement from '../admin/peter/LibraryManagement';
 import { 
   LayoutDashboard, 
   School, 
@@ -32,7 +35,7 @@ export default function AdminDashboard() {
     { name: 'Classes', icon: School },
     { name: 'Users', icon: Users },
     { name: 'Library', icon: Library },
-    { name: 'Audit', icon: ShieldAlert },
+
   ];
 
   return (
@@ -290,9 +293,17 @@ export default function AdminDashboard() {
           )}
 
           {/* Fallback space screens for structural integrity */}
+          {/* Fallback space screens for structural integrity */}
           {activeTab !== 'Dashboard' && (
-            <div className="max-w-6xl mx-auto h-64 border border-dashed border-zinc-800 rounded-xl flex items-center justify-center text-zinc-500 text-sm">
-              {activeTab} Management View Canvas Core Placeholder
+            <div className="max-w-6xl mx-auto">
+              {activeTab === 'Classes' && <ClassesManagement />}
+              {activeTab === 'Users' && <UsersManagement />}
+              {activeTab === 'Library' && <LibraryManagement />}
+              {activeTab !== 'Classes' && activeTab !== 'Users' && activeTab !== 'Library' && (
+                <div className="h-64 border border-dashed border-zinc-800 rounded-xl flex items-center justify-center text-zinc-500 text-sm">
+                  {activeTab} Management View Canvas Core Placeholder
+                </div>
+              )}
             </div>
           )}
 

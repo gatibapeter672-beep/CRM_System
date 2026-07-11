@@ -16,6 +16,13 @@ class ClassModelSchema(ma.SQLAlchemySchema):
     description = ma.auto_field()
     resources = ma.Nested("ResourceSchema", many=True, dump_only=True, only=("id",))
     class_subjects = ma.Nested("ClassSubjectSchema", many=True, dump_only=True, only=("id",))
+    # Computed dashboard properties
+    student_count = ma.Method("get_student_count")
+
+    def get_student_count(self, obj):
+        # Placeholder or aggregation rule tracking total users mapped to class
+        return getattr(obj, "student_count", 0) or 0
+    
 
     url = ma.Hyperlinks(
         {
@@ -27,6 +34,7 @@ class ClassModelSchema(ma.SQLAlchemySchema):
 
         }
     )
+
 
 classmodel_schema = ClassModelSchema()
 classmodels_schema = ClassModelSchema(many=True)

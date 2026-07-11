@@ -1,0 +1,83 @@
+============================================================================================
+ [SEARCH BAR] Search resources, users, classes...                [STATUS: LIVE] [AV] Admin
+============================================================================================
+ CLASSES WORKSPACE 
+ Real-time class relational structure and subject bindings.
+--------------------------------------------------------------------------------------------
+ [PANEL 1: CLASS DECK (w-1/4)]      | [PANEL 2: SUBJECT BRIDGE WORKSPACE (w-2/4)]
+                                    | 
+ +--------------------------------+ |  CLASS 10A
+ | + CREATE NEW CLASS           | |  Sophomore advanced tier level.
+ +--------------------------------+ | 
+ |                                | |  +---------------------------------------------------+
+ |  [Search classes...]           | |  | + BIND NEW SUBJECT TO CLASS                       |
+ |                                | |  +---------------------------------------------------+
+ |  ACTIVE CLASSES                | | 
+ |  +--------------------------+  | |  BOUND SUBJECTS ARCHITECTURE
+ |  | Class 10A             >  |  | |  +------------------------+  +------------------------+
+ |  | 840 Students Enrolled    |  | |  | MATHEMATICS            |  | PHYSICS                |
+ |  +--------------------------+  | |  | Code: MATH-10          |  | Code: PHY-10           |
+ |  | Class 11B             >  |  | |  | 12 Note Resources      |  | 8 Note Resources       |
+ |  | 0 Students Enrolled     |  | |  +------------------------+  +------------------------+
+ |  +--------------------------+  | |  | [ Unbind Subject ✖ ]   |  | [ Unbind Subject ✖ ]   |
+ |  | Class 9B              >  |  | |  +------------------------+  +------------------------+
+ |  | Gaps: No Notes Uploaded  |  | |
+ |  +--------------------------+  | | 
+ |                                | | 
+------------------------------------+-------------------------------------------------------
+                                    | [PANEL 3: RELATIONAL METRICS (w-1/4)]
+                                    |
+                                    |  CLASS METRICS OVERVIEW
+                                    |  +-------------------------------------------------+
+                                    |  | Total Students Assigned: 840 Enrolled           |
+                                    |  +-------------------------------------------------+
+                                    | 
+                                    |  RESOURCE TYPE ENUM ALLOCATION
+                                    |  - NOTE: ============== 60%
+                                    |  - REVISION_QUESTION: === 15%
+                                    |  - PAST_PAPER: ======= 25%
+                                    |  - ASSIGNMENT: = 0%
+                                    | 
+============================================================================================
+
+
+
+Fetching the Class Hierarchy
+Endpoint: GET /api/classes
+
+Response Payload Expectation:
+
+JSON
+[
+  {
+    "id": 1,
+    "class_name": "Class 10A",
+    "description": "Sophomore advanced tier level",
+    "class_subjects": [
+      {
+        "id": 14, 
+        "subject_id": 2,
+        "subject": {
+          "id": 2,
+          "subject_name": "Physics",
+          "subject_code": "PHY-10"
+        }
+      }
+    ]
+  }
+]
+2. Mutating Classes (SchoolClass)
+Endpoint: POST /api/classes
+
+Payload Sent: { "class_name": "String", "description": "String" }
+
+Endpoint: DELETE /api/classes/<int:id> (Fires the cascade clean up on your model).
+
+3. Binding the Map Bridge (ClassSubject)
+Endpoint: POST /api/class-subjects
+
+Payload Sent: { "class_id": 1, "subject_id": 2 }
+
+Endpoint: DELETE /api/class-subjects/<int:id> (Removes a subject from a class without deleting the global subject itself).
+
+Does this wireframe breakdown give you the structural clarity you need to present to the backend team, or should we adjust how the class-to-subject architecture feels in the layout?

@@ -1,4 +1,4 @@
-# server/schemas/
+# server/schemas/subjectSchema.py
 from app import ma
 from models import Subject
 
